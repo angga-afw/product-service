@@ -10,7 +10,11 @@ module.exports = async(req, res, next) => {
         });
     }
 
-    jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
+    const jwtAudience = process.env.JWT_AUDIENCE || 'product-service';
+
+    jwt.verify(token, process.env.JWT_SECRET, {
+        audience: jwtAudience
+    }, (err, decoded) => {
         if (err) {
             return res.status(403).json({
                 status : 'error in jwt',
